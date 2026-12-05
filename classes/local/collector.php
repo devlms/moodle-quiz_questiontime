@@ -159,6 +159,8 @@ final class collector {
             return [];
         }
         if ($other === 'N;' || preg_match('~^.:~', $other)) {
+            // Old log rows were stored serialised; core's own log reader decodes them the same way.
+            // phpcs:ignore moodle.PHP.ForbiddenFunctions.Found
             $value = unserialize($other, ['allowed_classes' => [\stdClass::class]]);
         } else {
             $value = json_decode($other, true);

@@ -17,12 +17,12 @@
 namespace quiz_questiontime;
 
 /**
- * Tests for how the quiz finds and shows the report.
+ * Tests for the wiring the quiz relies on to find and show the report: strings, capability, report list.
  *
  * @package    quiz_questiontime
  * @copyright  2026 DevLMS
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \quiz_questiontime_report
+ * @coversNothing
  */
 final class report_test extends \advanced_testcase {
     /**
