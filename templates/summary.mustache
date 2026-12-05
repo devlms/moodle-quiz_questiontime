@@ -1,0 +1,80 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template quiz_questiontime/summary
+
+    Intro, data gaps and the per-question figures of the Time on questions report.
+
+    Example context (json):
+    {
+        "intro": "How long students spent on each question.",
+        "basedon": "Worked out just now from 24 finished attempts.",
+        "hasnotes": true,
+        "notes": ["Attempts with no page views in the log, left out: 2."],
+        "hasrange": true,
+        "fewattempts": "The middle half of attempts shows for questions with at least 4 measured attempts.",
+        "questions": [
+            {"number": 1, "name": "Capital cities", "shared": false, "hasmedian": true, "median": "1:05",
+             "bar": 100, "range": "0:40 to 1:30", "measured": 24},
+            {"number": 2, "name": "Random question", "shared": true, "hasmedian": true, "median": "0:30",
+             "bar": 46, "range": null, "measured": 3}
+        ]
+    }
+}}
+<div class="quiz_questiontime">
+    <p>{{intro}} {{basedon}}</p>
+    {{#hasnotes}}
+    <ul class="quiz_questiontime-notes">
+        {{#notes}}<li>{{.}}</li>{{/notes}}
+    </ul>
+    {{/hasnotes}}
+    <h3 class="h4 mt-4">{{#str}}questions, quiz_questiontime{{/str}}</h3>
+    <table class="generaltable quiz_questiontime-questions" id="quiz_questiontime-questions">
+        <thead>
+            <tr>
+                <th scope="col">{{#str}}question, quiz_questiontime{{/str}}</th>
+                <th scope="col" class="quiz_questiontime-num">{{#str}}median, quiz_questiontime{{/str}}</th>
+                {{#hasrange}}<th scope="col">{{#str}}middlehalf, quiz_questiontime{{/str}}</th>{{/hasrange}}
+                <th scope="col" class="quiz_questiontime-num">{{#str}}measured, quiz_questiontime{{/str}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#questions}}
+            <tr>
+                <th scope="row">
+                    <span class="quiz_questiontime-qnum">Q{{number}}</span> {{name}}
+                    {{#shared}}<span class="quiz_questiontime-shared">{{#str}}sharedpage, quiz_questiontime{{/str}}</span>{{/shared}}
+                </th>
+                <td class="quiz_questiontime-num">
+                    {{#hasmedian}}
+                    <span class="quiz_questiontime-median">{{median}}</span>
+                    <span class="quiz_questiontime-track" aria-hidden="true"><span class="quiz_questiontime-bar" style="width: {{bar}}%"></span></span>
+                    {{/hasmedian}}
+                    {{^hasmedian}}<span class="text-muted">{{#str}}nodata, quiz_questiontime{{/str}}</span>{{/hasmedian}}
+                </td>
+                {{#hasrange}}
+                <td>
+                    {{#range}}{{.}}{{/range}}
+                    {{^range}}<span class="text-muted" aria-hidden="true">-</span><span class="quiz_questiontime-sronly">{{fewattempts}}</span>{{/range}}
+                </td>
+                {{/hasrange}}
+                <td class="quiz_questiontime-num">{{measured}}</td>
+            </tr>
+            {{/questions}}
+        </tbody>
+    </table>
+</div>
