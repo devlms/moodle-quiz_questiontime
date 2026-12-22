@@ -60,7 +60,7 @@ class attempts_table extends \core_table\flexible_table {
         $this->define_headers($headers);
         $this->define_baseurl($baseurl);
         $this->sortable(true, 'lastname');
-        $this->set_attribute('class', 'generaltable quiz_questiontime-attempts');
+        $this->set_attribute('class', 'table generaltable quiz_questiontime-attempts');
         foreach (array_slice($columns, 1) as $column) {
             $this->column_class($column, 'quiz_questiontime-num');
         }

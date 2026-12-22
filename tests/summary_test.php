@@ -19,6 +19,7 @@ namespace quiz_questiontime;
 use quiz_questiontime\local\summary;
 use quiz_questiontime\local\timeline;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\quiz_questiontime\local\summary::class)]
 /**
  * Tests for the per-question figures.
  *
@@ -103,6 +104,7 @@ final class summary_test extends \basic_testcase {
         $this->assertSame(['attempts' => 4, 'nodata' => 1, 'withunknown' => 2, 'capped' => 2], $counts);
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('duration_provider')]
     /**
      * Times read as minutes and seconds, with hours only when needed.
      *

@@ -43,36 +43,40 @@
     </ul>
     {{/hasnotes}}
     <h3 class="h4 mt-4">{{#str}}questions, quiz_questiontime{{/str}}</h3>
-    <table class="generaltable quiz_questiontime-questions" id="quiz_questiontime-questions">
-        <thead>
-            <tr>
-                <th scope="col">{{#str}}question, quiz_questiontime{{/str}}</th>
-                <th scope="col" class="quiz_questiontime-num">{{#str}}median, quiz_questiontime{{/str}}</th>
-                {{#hasrange}}<th scope="col">{{#str}}middlehalf, quiz_questiontime{{/str}}</th>{{/hasrange}}
-                <th scope="col" class="quiz_questiontime-num">{{#str}}measured, quiz_questiontime{{/str}}</th>
+    <table role="table" class="table generaltable quiz_questiontime-questions" id="quiz_questiontime-questions">
+        <thead role="rowgroup">
+            <tr role="row">
+                <th scope="col" role="columnheader">{{#str}}question, quiz_questiontime{{/str}}</th>
+                <th scope="col" role="columnheader" class="quiz_questiontime-num">{{#str}}median, quiz_questiontime{{/str}}</th>
+                {{#hasrange}}<th scope="col" role="columnheader">{{#str}}middlehalf, quiz_questiontime{{/str}}</th>{{/hasrange}}
+                <th scope="col" role="columnheader" class="quiz_questiontime-num">{{#str}}measured, quiz_questiontime{{/str}}</th>
             </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
             {{#questions}}
-            <tr>
-                <th scope="row">
+            <tr role="row">
+                <th scope="row" role="rowheader">
                     <span class="quiz_questiontime-qnum">Q{{number}}</span> {{name}}
                     {{#shared}}<span class="quiz_questiontime-shared">{{#str}}sharedpage, quiz_questiontime{{/str}}</span>{{/shared}}
                 </th>
-                <td class="quiz_questiontime-num">
-                    {{#hasmedian}}
-                    <span class="quiz_questiontime-median">{{median}}</span>
-                    <span class="quiz_questiontime-track" aria-hidden="true"><span class="quiz_questiontime-bar" style="width: {{bar}}%"></span></span>
-                    {{/hasmedian}}
-                    {{^hasmedian}}<span class="text-muted">{{#str}}nodata, quiz_questiontime{{/str}}</span>{{/hasmedian}}
+                <td role="cell" data-label="{{#str}}median, quiz_questiontime{{/str}}" class="quiz_questiontime-num">
+                    <div>
+                        {{#hasmedian}}
+                        <span class="quiz_questiontime-median">{{median}}</span>
+                        <span class="quiz_questiontime-track" aria-hidden="true"><span class="quiz_questiontime-bar" style="width: {{bar}}%"></span></span>
+                        {{/hasmedian}}
+                        {{^hasmedian}}<span class="text-muted">{{#str}}nodata, quiz_questiontime{{/str}}</span>{{/hasmedian}}
+                    </div>
                 </td>
                 {{#hasrange}}
-                <td>
-                    {{#range}}{{.}}{{/range}}
-                    {{^range}}<span class="text-muted" aria-hidden="true">-</span><span class="quiz_questiontime-sronly">{{fewattempts}}</span>{{/range}}
+                <td role="cell" data-label="{{#str}}middlehalf, quiz_questiontime{{/str}}">
+                    <div>
+                        {{#range}}{{.}}{{/range}}
+                        {{^range}}<span class="text-muted" aria-hidden="true">-</span><span class="quiz_questiontime-sronly">{{fewattempts}}</span>{{/range}}
+                    </div>
                 </td>
                 {{/hasrange}}
-                <td class="quiz_questiontime-num">{{measured}}</td>
+                <td role="cell" data-label="{{#str}}measured, quiz_questiontime{{/str}}" class="quiz_questiontime-num">{{measured}}</td>
             </tr>
             {{/questions}}
         </tbody>

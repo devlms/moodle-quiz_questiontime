@@ -58,3 +58,52 @@
 .quiz_questiontime-attempts .quiz_questiontime-num {
     text-align: right;
 }
+
+/* Phones: every row reads as a card, so no column or button is cut off. */
+@media (max-width: 767.98px) {
+    .quiz_questiontime-questions,
+    .quiz_questiontime-questions tbody,
+    .quiz_questiontime-questions tr,
+    .quiz_questiontime-questions tbody th,
+    .quiz_questiontime-questions tbody td {
+        display: block;
+        width: 100%;
+    }
+
+    .quiz_questiontime-questions thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    .quiz_questiontime-questions tbody tr {
+        padding: .75rem .5rem;
+        border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    }
+
+    .quiz_questiontime-questions tbody th,
+    .quiz_questiontime-questions tbody td {
+        padding: .2rem 0;
+        border: 0;
+        background: none;
+        text-align: start;
+        white-space: normal;
+    }
+
+    .quiz_questiontime-questions tbody td[data-label] {
+        display: grid;
+        grid-template-columns: 8.5rem minmax(0, 1fr);
+        gap: .75rem;
+        align-items: baseline;
+        justify-items: start;
+    }
+
+    .quiz_questiontime-questions tbody td[data-label]::before {
+        content: attr(data-label);
+        color: var(--bs-secondary-color, #5b6269);
+        font-size: .875rem;
+        font-weight: 400;
+    }
+}

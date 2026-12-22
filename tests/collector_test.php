@@ -18,6 +18,7 @@ namespace quiz_questiontime;
 
 use quiz_questiontime\local\collector;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\quiz_questiontime\local\collector::class)]
 /**
  * Tests for reading finished attempts and their quiz events from the standard log.
  *

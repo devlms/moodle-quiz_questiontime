@@ -6,6 +6,8 @@ Moodle's own reports show only the time for a whole attempt. Seeing which questi
 
 Supports Moodle 4.5 LTS to 5.3.
 
+![The report: median time per question with a bar, the middle half of attempts, and how many attempts were measured.](docs/screenshots/report.png)
+
 ## Where the times come from
 
 Nothing new is recorded. The report reads the quiz events Moodle already writes to the standard log: a student opening a quiz page, saving it with Next or Previous, autosaving, opening the summary page. The time between opening a page and leaving it is the time on that page.

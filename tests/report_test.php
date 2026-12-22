@@ -16,6 +16,7 @@
 
 namespace quiz_questiontime;
 
+#[\PHPUnit\Framework\Attributes\CoversNothing]
 /**
  * Tests for the wiring the quiz relies on to find and show the report: strings, capability, report list.
  *

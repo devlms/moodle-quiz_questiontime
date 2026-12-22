@@ -18,6 +18,7 @@ namespace quiz_questiontime;
 
 use quiz_questiontime\local\timeline;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\quiz_questiontime\local\timeline::class)]
 /**
  * Tests for turning one attempt's quiz events into time on each page.
  *
